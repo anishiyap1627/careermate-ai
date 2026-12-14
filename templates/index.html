@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareerMate AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>CareerMate AI</h1>
+    <p>Resume to Interview Assistant</p>
+  </header>
+  <main>
+    <form id="form" class="card">
+      <label for="resume">Resume (PDF)</label>
+      <input type="file" id="resume" name="resume" accept=".pdf" required>
+      <label for="job">Job description</label>
+      <textarea id="job" name="job" rows="7" required></textarea>
+      <button>Analyze</button>
+      <p id="status" role="status"></p>
+    </form>
+
+    <section id="result" hidden>
+      <div class="card">
+        <h2>Match score: <span id="score"></span>/100</h2>
+        <progress id="bar" max="100"></progress>
+        <p id="summary"></p>
+        <h3>Matched skills</h3><ul id="matched_skills" class="chips good"></ul>
+        <h3>Missing skills</h3><ul id="missing_skills" class="chips bad"></ul>
+        <h3>Resume tips</h3><ul id="tips"></ul>
+      </div>
+      <div class="card">
+        <h2>Interview practice</h2>
+        <div id="questions"></div>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
